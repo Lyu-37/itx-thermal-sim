@@ -1,0 +1,162 @@
+{
+    "_comment": "ITX case side-view (x=front-to-back, y=bottom-to-top). V4: physics-corrected.",
+
+    "case": {
+        "length": 0.34,
+        "width":  0.17,
+        "height": 0.24
+    },
+
+    "grid": {
+        "nx": 120,
+        "ny": 85,
+        "nz_reserved": 1
+    },
+
+    "environment": {
+        "ambient_temperature": 25.0,
+        "air_density": 1.184,
+        "air_specific_heat": 1005.0,
+        "air_thermal_conductivity": 0.026,
+        "effective_diffusivity_multiplier": 2.2,
+        "case_wall_htc": 5.0
+    },
+
+    "transient": {
+        "enabled": true,
+        "total_time": 60.0,
+        "dt": 0.5,
+        "save_every_n_steps": 4
+    },
+
+    "fans": [
+        {
+            "name": "front_intake",
+            "position": [0.0, 0.02],
+            "size":     [0.012, 0.12],
+            "direction": [1.0, 0.0],
+            "mode": "intake",
+            "speed_m_per_s": 2.5,
+            "max_cfm": 100.0,
+            "enabled": true
+        },
+        {
+            "name": "bottom_intake",
+            "position": [0.08, 0.0],
+            "size":     [0.14, 0.012],
+            "direction": [0.0, 1.0],
+            "mode": "intake",
+            "speed_m_per_s": 2.0,
+            "max_cfm": 95.0,
+            "enabled": true
+        },
+        {
+            "name": "rear_exhaust",
+            "position": [0.328, 0.06],
+            "size":     [0.012, 0.09],
+            "direction": [1.0, 0.0],
+            "mode": "exhaust",
+            "speed_m_per_s": 2.5,
+            "max_cfm": 80.0,
+            "enabled": true
+        }
+    ],
+
+    "heat_sources": [
+        {
+            "name": "CPU",
+            "position": [0.13, 0.145],
+            "size":     [0.05, 0.06],
+            "power_watts": 195.0,
+            "cooler_thermal_resistance": 0.15
+        },
+        {
+            "name": "GPU",
+            "position": [0.06, 0.03],
+            "size":     [0.22, 0.04],
+            "power_watts": 600.0,
+            "cooler_thermal_resistance": 0.08
+        },
+        {
+            "name": "VRM",
+            "position": [0.08, 0.135],
+            "size":     [0.03, 0.015],
+            "power_watts": 65.0,
+            "cooler_thermal_resistance": 0.5
+        },
+        {
+            "name": "SSD",
+            "position": [0.25, 0.135],
+            "size":     [0.06, 0.01],
+            "power_watts": 5.0,
+            "cooler_thermal_resistance": 2.0
+        }
+    ],
+
+    "obstacles": [
+        {
+            "name": "motherboard",
+            "position": [0.04, 0.13],
+            "size":     [0.26, 0.005],
+            "material_type": "pcb",
+            "resistance": 0.85
+        },
+        {
+            "name": "PSU",
+            "position": [0.0, 0.18],
+            "size":     [0.10, 0.06],
+            "material_type": "solid",
+            "resistance": 1.0
+        },
+        {
+            "name": "GPU_backplate",
+            "position": [0.06, 0.075],
+            "size":     [0.22, 0.003],
+            "material_type": "aluminum",
+            "resistance": 0.7
+        },
+        {
+            "name": "front_mesh",
+            "position": [0.0, 0.14],
+            "size":     [0.012, 0.04],
+            "material_type": "perforated",
+            "porosity": 0.6,
+            "resistance": 0.4
+        },
+        {
+            "name": "cable_bundle",
+            "position": [0.22, 0.18],
+            "size":     [0.06, 0.04],
+            "material_type": "cables",
+            "resistance": 0.4
+        }
+    ],
+
+    "cooler_zones": [
+        {
+            "name": "CPU_cooler",
+            "position": [0.12, 0.14],
+            "size":     [0.07, 0.07],
+            "fin_conductivity_multiplier": 3.0,
+            "velocity_htc_coefficient": 4.0,
+            "flow_resistance": 0.15
+        },
+        {
+            "name": "GPU_cooler",
+            "position": [0.06, 0.025],
+            "size":     [0.22, 0.055],
+            "fin_conductivity_multiplier": 2.5,
+            "velocity_htc_coefficient": 3.0,
+            "flow_resistance": 0.12
+        }
+    ],
+
+    "calibration": {
+        "reference": "Typical i7-13700K + RTX 4070 Ti ITX build",
+        "measured_temperatures": {
+            "CPU": {"die": 82.0, "air": 55.0},
+            "GPU": {"die": 78.0, "air": 42.0},
+            "VRM": {"air": 58.0}
+        }
+    }
+}

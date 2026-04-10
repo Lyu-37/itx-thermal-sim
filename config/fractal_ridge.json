@@ -1,0 +1,193 @@
+{
+    "_comment": "Fractal Ridge-style dual-chamber SFF case. V4: physics-corrected.",
+
+    "case": {
+        "length": 0.36,
+        "width":  0.14,
+        "height": 0.20
+    },
+
+    "grid": {
+        "nx": 130,
+        "ny": 90,
+        "nz_reserved": 1
+    },
+
+    "environment": {
+        "ambient_temperature": 25.0,
+        "air_density": 1.184,
+        "air_specific_heat": 1005.0,
+        "air_thermal_conductivity": 0.026,
+        "effective_diffusivity_multiplier": 2.2,
+        "case_wall_htc": 5.0
+    },
+
+    "transient": {
+        "enabled": false,
+        "total_time": 60.0,
+        "dt": 0.5,
+        "save_every_n_steps": 4
+    },
+
+    "chambers": [
+        {
+            "name": "CPU Chamber (upper)",
+            "x_range": [0.0, 0.36],
+            "y_range": [0.10, 0.20]
+        },
+        {
+            "name": "GPU Chamber (lower)",
+            "x_range": [0.0, 0.36],
+            "y_range": [0.0, 0.10]
+        }
+    ],
+
+    "partitions": [
+        {
+            "name": "horizontal_divider",
+            "axis": "y",
+            "position": 0.10,
+            "thickness": 0.003,
+            "resistance": 1.0,
+            "openings": [
+                {
+                    "name": "front_vent",
+                    "offset": 0.02,
+                    "length": 0.06,
+                    "resistance": 0.35
+                },
+                {
+                    "name": "rear_vent",
+                    "offset": 0.28,
+                    "length": 0.06,
+                    "resistance": 0.35
+                }
+            ]
+        }
+    ],
+
+    "fans": [
+        {
+            "name": "cpu_side_intake",
+            "position": [0.0, 0.12],
+            "size":     [0.012, 0.06],
+            "direction": [1.0, 0.0],
+            "mode": "intake",
+            "speed_m_per_s": 2.0,
+            "max_cfm": 55.0,
+            "enabled": true
+        },
+        {
+            "name": "cpu_rear_exhaust",
+            "position": [0.348, 0.13],
+            "size":     [0.012, 0.05],
+            "direction": [1.0, 0.0],
+            "mode": "exhaust",
+            "speed_m_per_s": 2.5,
+            "max_cfm": 60.0,
+            "enabled": true
+        },
+        {
+            "name": "gpu_bottom_intake",
+            "position": [0.06, 0.0],
+            "size":     [0.18, 0.012],
+            "direction": [0.0, 1.0],
+            "mode": "intake",
+            "speed_m_per_s": 2.0,
+            "max_cfm": 55.0,
+            "enabled": true
+        },
+        {
+            "name": "gpu_rear_exhaust",
+            "position": [0.348, 0.03],
+            "size":     [0.012, 0.05],
+            "direction": [1.0, 0.0],
+            "mode": "exhaust",
+            "speed_m_per_s": 2.0,
+            "max_cfm": 50.0,
+            "enabled": true
+        }
+    ],
+
+    "heat_sources": [
+        {
+            "name": "CPU",
+            "position": [0.14, 0.14],
+            "size":     [0.05, 0.04],
+            "power_watts": 125.0,
+            "cooler_thermal_resistance": 0.15
+        },
+        {
+            "name": "GPU",
+            "position": [0.08, 0.025],
+            "size":     [0.20, 0.035],
+            "power_watts": 350.0,
+            "cooler_thermal_resistance": 0.08
+        },
+        {
+            "name": "VRM",
+            "position": [0.08, 0.13],
+            "size":     [0.03, 0.015],
+            "power_watts": 45.0,
+            "cooler_thermal_resistance": 0.5
+        },
+        {
+            "name": "SSD",
+            "position": [0.28, 0.135],
+            "size":     [0.05, 0.01],
+            "power_watts": 5.0,
+            "cooler_thermal_resistance": 2.0
+        }
+    ],
+
+    "obstacles": [
+        {
+            "name": "motherboard",
+            "position": [0.04, 0.125],
+            "size":     [0.28, 0.004],
+            "material_type": "pcb",
+            "resistance": 0.85
+        },
+        {
+            "name": "PSU",
+            "position": [0.28, 0.16],
+            "size":     [0.07, 0.04],
+            "material_type": "solid",
+            "resistance": 1.0
+        },
+        {
+            "name": "GPU_backplate",
+            "position": [0.08, 0.065],
+            "size":     [0.20, 0.003],
+            "material_type": "aluminum",
+            "resistance": 0.7
+        }
+    ],
+
+    "cooler_zones": [
+        {
+            "name": "CPU_tower_cooler",
+            "position": [0.12, 0.135],
+            "size":     [0.08, 0.055],
+            "fin_conductivity_multiplier": 3.0,
+            "velocity_htc_coefficient": 4.0,
+            "flow_resistance": 0.15
+        },
+        {
+            "name": "GPU_cooler",
+            "position": [0.08, 0.02],
+            "size":     [0.20, 0.05],
+            "fin_conductivity_multiplier": 2.5,
+            "velocity_htc_coefficient": 3.0,
+            "flow_resistance": 0.12
+        }
+    ],
+
+    "calibration": {
+        "reference": "Fractal Ridge reference build (i5-13600K + RTX 4060 Ti)",
+        "measured_temperatures": {
+            "CPU": {"die": 72.0, "air": 48.0},
+            "GPU": {"die": 68.0, "air": 40.0}
+        }
+    }
+}
